@@ -13,8 +13,17 @@ class CreateStockInsTable extends Migration
             $table->foreignId('item_id')->constrained('items')->onDelete('cascade');
             $table->integer('quantity');
             $table->date('tanggal_masuk');
-            $table->unsignedBigInteger('supplier_id');
-            $table->foreign('supplier_id')->references('id')->on('suppliers')->onDelete('cascade');
+            
+            // Untuk admin input
+            $table->unsignedBigInteger('supplier_id')->nullable();
+            $table->foreign('supplier_id')->references('id')->on('suppliers')->onDelete('set null');
+
+            // Untuk supplier login
+            $table->unsignedBigInteger('supplier_user_id')->nullable();
+            $table->foreign('supplier_user_id')->references('id')->on('users')->onDelete('set null');
+
+            $table->string('status')->default('pending'); // pending, approved, rejected
+
             $table->timestamps();
         });
     }

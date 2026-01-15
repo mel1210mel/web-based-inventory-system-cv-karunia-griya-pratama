@@ -12,44 +12,41 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role'
+        'role',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
 
-
-
+    // Relasi opsional (tergantung modelmu)
     public function masuk() {
-        return $this->hasOne('App\Models\Masuk');
+        return $this->hasOne(\App\Models\Masuk::class);
     }
+
     public function keluar() {
-        return $this->hasOne('App\Models\Keluar');
+        return $this->hasOne(\App\Models\Keluar::class);
+    }
+
+    // Helper role check
+    public function isAdmin() {
+        return $this->role === 'admin';
+    }
+
+    public function isSupplier() {
+        return $this->role === 'supplier';
+    }
+
+    public function isCustomer() {
+        return $this->role === 'customer';
     }
 }
-

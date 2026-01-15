@@ -43,14 +43,18 @@
 <body>
     <div class="login-container">
         <img src="{{ asset('img/logo-kgp.png') }}" alt="Logo CV. KGP">
-        <h2>Login CV. KGP</h2>
+        <h2>Login</h2>
         <form method="POST" action="{{ url('/login') }}">
             @csrf
-            <input type="email" name="email" placeholder="Email" required>
+            <input type="email" name="email" placeholder="Email" required value="{{ old('email') }}">
             <input type="password" name="password" placeholder="Password" required>
-            @error('email')
-                <div style="color: red; font-size: 14px;">{{ $message }}</div>
-            @enderror
+            
+            @if ($errors->any())
+                <div style="color: red; font-size: 14px; margin-bottom: 10px;">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
             <button type="submit">Login</button>
         </form>
     </div>

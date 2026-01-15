@@ -22,6 +22,11 @@
                 @method('PUT')
 
                 <div class="mb-3">
+                    <label for="kode_barang" class="form-label">Kode Barang:</label>
+                    <input type="text" name="kode_barang" class="form-control" value="{{ old('kode_barang', $item->kode_barang) }}" required>
+                </div>
+
+                <div class="mb-3">
                     <label for="name" class="form-label">Nama Barang:</label>
                     <input type="text" name="name" class="form-control" value="{{ old('name', $item->name) }}" required>
                 </div>

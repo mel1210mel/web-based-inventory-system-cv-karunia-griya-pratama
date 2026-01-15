@@ -1,10 +1,21 @@
 body {
+    /* Reset dasar */
+* {
     margin: 0;
-    font-family: 'Segoe UI', sans-serif;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fbff;
+    color: #333;
+}
+
+/* Header */
 header {
-    background-color: #003366; /* Biru tua */
+    background-color: #fdfeff; /* Biru muda */
     color: white;
     padding: 10px 20px;
 }
@@ -35,13 +46,14 @@ header {
     color: #cfd8dc;
 }
 
+/* Navigasi */
 nav {
     display: flex;
     gap: 15px;
 }
 
 .nav-link {
-    color: white;
+    color: rgb(0, 0, 0);
     text-decoration: none;
     font-weight: bold;
 }
@@ -50,9 +62,10 @@ nav {
     text-decoration: underline;
 }
 
+/* Hero section dengan gambar background barang bekas */
 .hero {
     position: relative;
-    background: url('../img/bg-gedung-kgp.jpg') no-repeat center center;
+    background: url('../img/bg-barang-bekas.png') no-repeat center center;
     background-size: cover;
     height: 80vh;
     display: flex;
@@ -60,8 +73,9 @@ nav {
     justify-content: center;
 }
 
+/* Overlay biru transparan agar teks tetap terlihat */
 .overlay {
-    background-color: #007BFF;
+    background-color: rgba(0, 123, 255, 0.85);
     padding: 40px;
     border-radius: 10px;
     color: white;
@@ -75,19 +89,6 @@ nav {
 
 .overlay p {
     font-size: 16px;
-}
-
-/* Reset dasar */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f2f6fc;
-    color: #333;
 }
 
 /* Container login */
@@ -155,5 +156,7 @@ body {
         width: 90%;
         margin-top: 50px;
     }
+}
+
 }
 

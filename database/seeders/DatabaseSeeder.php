@@ -13,10 +13,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
-        $this->call(StockSeeder::class);
+        // Memanggil seeder untuk users terlebih dahulu
+        $this->call([
+            UserSeeder::class,
+            StockSeeder::class, // Tetap dipanggil juga jika kamu memang perlu data stok awal
+        ]);
     }
-
-    
 
 }

@@ -20,22 +20,27 @@ class ItemController extends Controller
         return view('items.create');
     }
 
-    // Simpan data barang baru (stok mulai 0)
+    // Simpan data barang baru (stok mulai 0, kode_barang otomatis)
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string',
-            'unit' => 'required|string',
-            'weight' => 'required|numeric',
-            'price' => 'required|numeric',
+            'name'   => 'required|string',
+            'unit'   => 'required|string',
+            'weight' => 'required|numeric|min:0',
+            'price'  => 'required|numeric|min:0',
         ]);
 
+        // Generate kode barang otomatis: BRG-0001, BRG-0002, dst.
+        $lastId = Item::max('id') + 1;
+        $kode_barang = 'BRG-' . str_pad($lastId, 4, '0', STR_PAD_LEFT);
+
         Item::create([
-            'name' => $request->name,
-            'unit' => $request->unit,
-            'weight' => $request->weight,
-            'price' => $request->price,
-            'stok' => 0,  // mulai dari stok 0
+            'kode_barang' => $kode_barang,
+            'name'        => $request->name,
+            'unit'        => $request->unit,
+            'weight'      => $request->weight,
+            'price'       => $request->price,
+            'stok'        => 0,
         ]);
 
         return redirect()->route('items.index')->with('success', 'Barang berhasil ditambahkan.');
@@ -47,21 +52,23 @@ class ItemController extends Controller
         return view('items.edit', compact('item'));
     }
 
-    // Update data barang (tidak mengubah stok)
+    // Update data barang (tidak mengubah stok, kode_barang tidak boleh duplikat)
     public function update(Request $request, Item $item)
     {
         $request->validate([
-            'name' => 'required|string',
-            'unit' => 'required|string',
-            'weight' => 'required|numeric',
-            'price' => 'required|numeric',
+            'kode_barang' => 'required|string|unique:items,kode_barang,' . $item->id,
+            'name'        => 'required|string',
+            'unit'        => 'required|string',
+            'weight'      => 'required|numeric|min:0',
+            'price'       => 'required|numeric|min:0',
         ]);
 
         $item->update([
-            'name' => $request->name,
-            'unit' => $request->unit,
-            'weight' => $request->weight,
-            'price' => $request->price,
+            'kode_barang' => $request->kode_barang,
+            'name'        => $request->name,
+            'unit'        => $request->unit,
+            'weight'      => $request->weight,
+            'price'       => $request->price,
         ]);
 
         return redirect()->route('items.index')->with('success', 'Barang berhasil diperbarui.');
@@ -72,5 +79,11 @@ class ItemController extends Controller
     {
         $item->delete();
         return redirect()->route('items.index')->with('success', 'Barang berhasil dihapus.');
+    }
+
+    // Tampilkan detail barang
+    public function show(Item $item)
+    {
+        return view('items.show', compact('item'));
     }
 }

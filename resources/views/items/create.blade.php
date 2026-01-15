@@ -20,6 +20,8 @@
             <form action="{{ route('items.store') }}" method="POST">
                 @csrf
 
+                
+
                 <div class="mb-3">
                     <label for="name" class="form-label">Nama Barang:</label>
                     <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>

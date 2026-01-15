@@ -2,29 +2,38 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Item extends Model
 {
-    // Sesuaikan fillable dengan kolom di tabel items yang dipakai
+    use HasFactory;
+
     protected $fillable = [
+        'kode_barang',
         'name',
         'unit',
         'weight',
         'price',
-        'stok', // kolom stok yang digunakan
-        'sku', // jika kamu pakai SKU, bisa disertakan
+        'stok',
+        'stok_minimum', // kalau ini juga ada
+        'sku',
+        'supplier_user_id', // ✅ WAJIB ADA
     ];
 
-    // Relasi ke StockIn (barang masuk)
     public function stockIns()
     {
         return $this->hasMany(StockIn::class);
     }
 
-    // Relasi ke StockOut (barang keluar)
     public function stockOuts()
     {
         return $this->hasMany(StockOut::class);
     }
+
+    public function supplierUser()
+    {
+        return $this->belongsTo(User::class, 'supplier_user_id');
+    }
 }
+

@@ -7,23 +7,22 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    <!-- HEADER / NAVIGATION -->
     <header class="top-bar">
-        <div class="title-group">
-            <h1>Sistem Informasi Inventori</h1>
-            <h1>CV. Karunia Griya Pratama</h1>
-        </div>
+        <img src="{{ asset('img/logo-kgp.png') }}" alt="Logo CV KGP" class="logo">
         <nav>
             <a href="{{ route('login') }}" class="nav-link">Login</a>
         </nav>
     </header>
-    <img src="{{ asset('img/logo-kgp.png') }}" alt="Logo CV KGP" class="logo">
-    
+
+    <!-- HERO SECTION -->
     <section class="hero">
         <div class="overlay">
             <h2>Selamat Datang di CV Karunia Griya Pratama</h2>
-            <p>CV. Karunia Griya Pratama adalah perusahaan yang bergerak di bidang jual beli barang bekas dan rongsokan, yang telah berdiri sejak tahun 2016.</p>
-            <p>Kami berkomitmen untuk memberikan layanan terbaik dalam pengelolaan dan pendistribusian barang-barang hasil daur ulang guna mendukung ekonomi sirkular dan menjaga kelestarian lingkungan.</p>
-        </div>
+            <p>
+                CV. Karunia Griya Pratama adalah perusahaan yang bergerak di bidang jual beli barang bekas dan rongsokan, yang telah berdiri sejak tahun 2016.
+            </p>
+            
     </section>
 </body>
 </html>

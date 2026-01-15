@@ -15,14 +15,14 @@ class CreateStockOutsTable extends Migration
     {
         Schema::create('stock_outs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('barang_id')->constrained()->onDelete('cascade');
-            $table->foreignId('supplier_id')->constrained()->onDelete('cascade');
-            $table->integer('jumlah');
+            $table->foreignId('item_id')->constrained('items')->onDelete('cascade');
+            // Ganti supplier_id menjadi receiver_name
+            $table->string('receiver_name'); // Nama penerima barang keluar
+            $table->integer('quantity');
             $table->date('tanggal_keluar');
             $table->timestamps();
         });
     }
-
 
     /**
      * Reverse the migrations.

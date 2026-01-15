@@ -6,21 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateItemsTable extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_barang')->unique();
             $table->string('name');
-            $table->string('sku')->nullable();
-            $table->string('unit')->nullable(); // satuan, misal pcs, kg
-            $table->decimal('weight', 8, 2)->default(0.00); // berat, gram
-            $table->integer('stok')->default(0); // stok saat ini
-            $table->decimal('price', 15, 2)->default(0.00); // harga
+            $table->string('unit');
+            $table->integer('weight')->nullable();       // ✅ Ditambahkan agar sesuai dengan model
+            $table->integer('price');
+            $table->integer('stok')->default(0);
+            $table->integer('stok_minimum')->default(5); // ✅ Tambahan stok minimum
+            $table->string('sku')->nullable();           // ✅ Ditambahkan agar sesuai dengan model
             $table->timestamps();
         });
     }
 
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('items');
     }
